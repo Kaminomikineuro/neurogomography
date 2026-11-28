@@ -8,7 +8,7 @@ import re
 import sys
 
 TITLE = "Безумие на двоих"
-SUBTITLE = "Том 3"
+SUBTITLE = "Том 4"
 
 
 def inline(s):
@@ -200,7 +200,7 @@ aside.news p{font-style:italic;font-size:.95em;text-align:justify}
 
 JS = r"""
 (function(){
-const root=document.documentElement, KEY='bnd3-reader';
+const root=document.documentElement, KEY='bnd4-reader';
 let st={theme:null,fs:18,lh:1.7,font:'serif',pos:0};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(st.theme==='night')st.theme='dark'; if(st.theme==='day')st.theme='light';
@@ -228,7 +228,7 @@ function onScroll(){
   prog.style.width=(h>0?y/h*100:0)+'%';
   bar.classList.toggle('hide', y>lastY && y>200); lastY=y;
   let cur=null; for(const c of chs){ if(c.offsetTop-120<=y) cur=c; }
-  ttl.textContent=cur?cur.dataset.label:'Безумие на двоих · Том 3';
+  ttl.textContent=cur?cur.dataset.label:'Безумие на двоих · Том 4';
   links.forEach(a=>a.classList.toggle('cur',cur&&a.getAttribute('href')==='#'+cur.id));
   st.pos=y; ticking=false;
 }
@@ -269,7 +269,7 @@ def build(out, files):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15142a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4f1fa" media="(prefers-color-scheme: light)">
-<title>{TITLE}, том 3</title>
+<title>{TITLE}, том 4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Nunito+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>{CSS}</style></head>
@@ -282,7 +282,7 @@ def build(out, files):
 <div class="chs">Главы {rng}</div>
 <a class="btn fill" href="#{ids[0]}">Начать читать</a><a class="btn" id="cont" href="#" style="display:none">Продолжить с места</a></div>
 {''.join(body)}
-<div class="end">✦ ✦ ✦<br>Конец третьего тома</div>
+<div class="end">✦ ✦ ✦<br>Конец четвертого тома</div>
 </main>
 <div class="drawer" id="toc"><div class="shade"></div><div class="panel"><h2>Оглавление</h2><div class="toc">{''.join(toc)}</div></div></div>
 <div class="drawer" id="set"><div class="shade"></div><div class="panel right"><h2>Настройки</h2>
