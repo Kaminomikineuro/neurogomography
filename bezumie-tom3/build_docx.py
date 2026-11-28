@@ -114,7 +114,7 @@ def build(template, out, chapters):
                 p = doc.add_paragraph()
                 fmt(p, WD_ALIGN_PARAGRAPH.CENTER)
                 p.paragraph_format.first_line_indent = None
-                add_runs(p, '***')
+                p.add_run('***').font.size = Pt(BODY_PT)
             elif line.startswith('*') and line.endswith('*') and line.count('*') == 2:
                 p = doc.add_paragraph()
                 fmt(p)
