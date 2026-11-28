@@ -136,10 +136,27 @@ main{max-width:680px;margin:0 auto;padding:72px 20px 40px}
   background:transparent;font:inherit;font-size:.9em;cursor:pointer;text-decoration:none}
 .btn.fill{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
 section.chapter{padding-top:12px;scroll-margin-top:60px}
-.ch-head{text-align:center;margin:2.2em 0 1.8em}
-.ch-num{font-size:.8em;letter-spacing:.35em;text-transform:uppercase;color:var(--accent2)}
-.ch-title{font-size:1.65em;line-height:1.25;margin:.25em 0 .2em;font-weight:600;color:var(--accent)}
-.ch-orn{color:var(--accent);opacity:.6;letter-spacing:.5em;font-size:.8em}
+.ch-head{text-align:center;margin:0 0 2.2em;padding:14vh 0 .6em;position:relative}
+.ch-head::before{content:"";position:absolute;left:50%;top:calc(14vh - 46px);width:300px;height:230px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 20%,transparent),transparent);pointer-events:none}
+.lotus{width:132px;height:72px;display:block;margin:0 auto .8em;position:relative;
+  filter:drop-shadow(0 6px 16px color-mix(in srgb,var(--glow) 40%,transparent))}
+.lotus .p1{fill:url(#lg);opacity:.22}
+.lotus .p2{fill:url(#lg);opacity:.42}
+.lotus .p3{fill:url(#lg);opacity:.9}
+.lotus .ln{fill:none;stroke:var(--accent);stroke-width:.9;opacity:.55}
+.lotus .w{fill:none;stroke:var(--accent2);stroke-width:1.1;stroke-linecap:round;opacity:.45}
+.lotus .dot{fill:var(--accent2);opacity:.7}
+.ch-num{font-size:.7em;letter-spacing:.7em;text-transform:uppercase;color:var(--accent2);padding-left:.7em;position:relative}
+.ch-big{font-size:3.6em;line-height:1;margin:.08em 0 .12em;font-weight:400;position:relative;font-variant-numeric:lining-nums;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ch-title{font-size:1.55em;line-height:1.25;margin:.1em 0 .1em;font-weight:600;color:var(--accent);font-style:italic;position:relative}
+.divider{width:230px;max-width:80%;height:22px;display:block;margin:.7em auto 0;position:relative}
+.divider .l{stroke:url(#lgf);stroke-width:1}
+.divider .lr{stroke:url(#lgfr);stroke-width:1}
+.divider .b{fill:url(#lg)}
+.divider .d{fill:var(--accent2);opacity:.6}
+.ch-end{display:block;width:54px;height:30px;margin:2.4em auto .2em;opacity:.8}
 p{margin:0 0 .9em;text-indent:1.4em;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .ch-head + p{text-indent:0}
 .ch-head + p::first-letter{float:left;font-size:3.1em;line-height:.9;padding:.06em .1em 0 0;color:var(--accent);font-weight:600}
@@ -226,6 +243,11 @@ onScroll();
 """
 
 
+LOTUS = '''<svg class="lotus" viewBox="0 0 132 72" aria-hidden="true"><path class="p1" d="M66 56 C50 49 30 46 12 49 C24 58 46 61 66 56 Z"/><path class="p1" d="M66 56 C82 49 102 46 120 49 C108 58 86 61 66 56 Z"/><path class="p2" d="M66 56 C57 41 43 31 29 28 C33 43 47 54 66 56 Z"/><path class="p2" d="M66 56 C75 41 89 31 103 28 C99 43 85 54 66 56 Z"/><path class="p3" d="M66 6 C77 21 77 42 66 56 C55 42 55 21 66 6 Z"/><path class="ln" d="M66 14 C70 25 70 42 66 52 M66 14 C62 25 62 42 66 52"/><path class="w" d="M20 64 Q33 60 46 64 T72 64 T98 64 T118 64"/><circle class="dot" cx="66" cy="70" r="1.4"/></svg>'''
+DIV = '''<svg class="divider" viewBox="0 0 230 22" aria-hidden="true"><line class="l" x1="8" y1="14" x2="96" y2="14"/><line class="lr" x1="134" y1="14" x2="222" y2="14"/><circle class="d" cx="100" cy="14" r="1.6"/><circle class="d" cx="130" cy="14" r="1.6"/><path class="b" d="M115 2 C120 8 120 14 115 19 C110 14 110 8 115 2 Z"/><path class="b" style="opacity:.5" d="M115 19 C109 17 105 13 103 10 C108 11 112 14 115 19 Z"/><path class="b" style="opacity:.5" d="M115 19 C121 17 125 13 127 10 C122 11 118 14 115 19 Z"/></svg>'''
+ENDM = '''<svg class="ch-end" viewBox="0 0 54 30" aria-hidden="true"><path fill="url(#lg)" opacity=".35" d="M27 24 C20 21 11 20 4 21 C9 26 19 27 27 24 Z"/><path fill="url(#lg)" opacity=".35" d="M27 24 C34 21 43 20 50 21 C45 26 35 27 27 24 Z"/><path fill="url(#lg)" opacity=".6" d="M27 24 C23 17 17 13 11 12 C13 19 19 23 27 24 Z"/><path fill="url(#lg)" opacity=".6" d="M27 24 C31 17 37 13 43 12 C41 19 35 23 27 24 Z"/><path fill="url(#lg)" d="M27 2 C32 9 32 18 27 24 C22 18 22 9 27 2 Z"/></svg>'''
+
+
 def build(out, files):
     chapters = [convert(f) for f in files]
     toc = []
@@ -236,10 +258,10 @@ def build(out, files):
         toc.append('<a href="#%s"><small>%s</small>%s</a>' % (cid, html.escape(num), html.escape(title)))
         prev = '<a href="#%s">← %s</a>' % (ids[k - 1], html.escape(chapters[k - 1][0])) if k else '<a class="empty">.</a>'
         nxt = '<a href="#%s">%s →</a>' % (ids[k + 1], html.escape(chapters[k + 1][0])) if k + 1 < len(chapters) else '<a href="#top">К началу ↑</a>'
-        body.append('<section class="chapter" id="%s" data-label="%s">'
-                    '<div class="ch-head"><div class="ch-num">%s</div><h2 class="ch-title">%s</h2><div class="ch-orn">✦ ✦ ✦</div></div>%s'
-                    '<nav class="ch-nav">%s%s</nav></section>'
-                    % (cid, html.escape(num + '. ' + title), html.escape(num), html.escape(title), h, prev, nxt))
+        tpl = ('<section class="chapter" id="%s" data-label="%s">'
+               '<div class="ch-head">' + LOTUS + '<div class="ch-num">Глава</div><div class="ch-big">%s</div><h2 class="ch-title">%s</h2>' + DIV + '</div>%s'
+               + ENDM + '<nav class="ch-nav">%s%s</nav></section>')
+        body.append(tpl % (cid, html.escape(num + '. ' + title), html.escape(re.sub(r'\D', '', num)), html.escape(title), h, prev, nxt))
     first, last = chapters[0][0], chapters[-1][0]
     rng = re.sub(r'\D', '', first) + '–' + re.sub(r'\D', '', last)
     doc = f"""<!doctype html>
@@ -252,10 +274,11 @@ def build(out, files):
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Nunito+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>{CSS}</style></head>
 <body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent2)"/></linearGradient><linearGradient id="lgf" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="96" y2="0"><stop offset="0" style="stop-color:var(--accent);stop-opacity:0"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:.8"/></linearGradient><linearGradient id="lgfr" gradientUnits="userSpaceOnUse" x1="134" y1="0" x2="222" y2="0"><stop offset="0" style="stop-color:var(--accent2);stop-opacity:.8"/><stop offset="1" style="stop-color:var(--accent2);stop-opacity:0"/></linearGradient></defs></svg>
 <div id="progress"></div>
 <header class="bar"><button class="icon" id="btoc" aria-label="Оглавление">☰</button><div class="bar-title">{TITLE} · {SUBTITLE}</div><button class="icon" id="bset" aria-label="Настройки">Aa</button></header>
 <main>
-<div class="cover"><div class="orn">✦ ✦ ✦</div><h1>{TITLE}</h1><div class="vol">{SUBTITLE}</div>
+<div class="cover">{LOTUS}<h1>{TITLE}</h1><div class="vol">{SUBTITLE}</div>
 <div class="chs">Главы {rng}</div>
 <a class="btn fill" href="#{ids[0]}">Начать читать</a><a class="btn" id="cont" href="#" style="display:none">Продолжить с места</a></div>
 {''.join(body)}
