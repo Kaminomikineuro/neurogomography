@@ -22,6 +22,7 @@
 - `template_tom1.docx` — стили и поля тома 1 (A5, Arial 10, отступ 1,23 см).
 - `build_docx.py` — сборка: `python3 build_docx.py template_tom1.docx out/tom3.docx text/*.md`
 - `out/tom3_full.docx` — весь том (главы 41–55) одним файлом.
+- `out/tom3_reader.html` — читалка для телефона (один файл, работает офлайн; темы «День/Ночь», размер шрифта, оглавление, запоминает место). Сборка: `python3 build_html.py out/tom3_reader.html text/*.md`
 
 ## Прогресс
 
