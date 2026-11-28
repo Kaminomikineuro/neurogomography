@@ -99,12 +99,12 @@ CSS = r"""
   --card:#ffffffb8; --line:#d6cfee; --glow:#8f7ff0; --sel:#d9d1fb;
   --fs:18px; --lh:1.7; --font:'Literata','PT Serif',Georgia,serif;
 }
-:root[data-theme="night"]{
+:root[data-theme="dark"]{
   --bg:#15142a; --bg2:#1c1a36; --text:#d8d4ec; --muted:#9590b8; --accent:#a99bff; --accent2:#7fb4ee;
   --card:#211f3eb3; --line:#35315c; --glow:#7d6cf5; --sel:#3a3470;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="day"]){
+  :root:not([data-theme="light"]){
     --bg:#15142a; --bg2:#1c1a36; --text:#d8d4ec; --muted:#9590b8; --accent:#a99bff; --accent2:#7fb4ee;
     --card:#211f3eb3; --line:#35315c; --glow:#7d6cf5; --sel:#3a3470;
   }
@@ -186,6 +186,7 @@ JS = r"""
 const root=document.documentElement, KEY='bnd3-reader';
 let st={theme:null,fs:18,lh:1.7,font:'serif',pos:0};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(st.theme==='night')st.theme='dark'; if(st.theme==='day')st.theme='light';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function apply(){
   if(st.theme) root.dataset.theme=st.theme; else delete root.dataset.theme;
@@ -246,7 +247,7 @@ def build(out, files):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15142a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4f1fa" media="(prefers-color-scheme: light)">
-<title>{TITLE} · {SUBTITLE}</title>
+<title>{TITLE}, том 3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Nunito+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>{CSS}</style></head>
@@ -262,7 +263,7 @@ def build(out, files):
 </main>
 <div class="drawer" id="toc"><div class="shade"></div><div class="panel"><h2>Оглавление</h2><div class="toc">{''.join(toc)}</div></div></div>
 <div class="drawer" id="set"><div class="shade"></div><div class="panel right"><h2>Настройки</h2>
-<div class="row">Тема<div class="seg"><button data-set="theme:auto">Авто</button><button data-set="theme:day">День</button><button data-set="theme:night">Ночь</button></div></div>
+<div class="row">Тема<div class="seg"><button data-set="theme:auto">Авто</button><button data-set="theme:light">День</button><button data-set="theme:dark">Ночь</button></div></div>
 <div class="row">Размер<div class="seg"><button id="fsm">A−</button><button disabled id="fsv">18</button><button id="fsp">A+</button></div></div>
 <div class="row">Интервал<div class="seg"><button data-set="lh:1.5">1,5</button><button data-set="lh:1.7">1,7</button><button data-set="lh:1.9">1,9</button></div></div>
 <div class="row">Шрифт<div class="seg"><button data-set="font:serif">С засечками</button><button data-set="font:sans">Без</button></div></div>
